@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    .account-page{max-width:820px;margin:30px auto;padding:24px}
+    .account-card{padding:20px;border-radius:12px;background:var(--card-bg);border:1px solid rgba(34,84,61,0.06)}
+    .account-info dt{font-weight:700;color:var(--text)}
+    .account-info dd{margin:0 0 8px 0;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="/logo.jpeg" alt="logo" style="width:40px;height:40px;object-fit:cover;border-radius:8px">
+      <h1 style="color:var(--text);margin:0 0 0 8px">Smart Crop</h1>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav>
+      <ul id="main-nav">
+        <li id="li-auth"><a href="/account" class="has-tooltip" data-tooltip="View account">Account</a></li>
+        <li id="li-predict"><a href="/predict" class="has-tooltip" data-tooltip="Open predictor form">Crop Prediction</a></li>
+        <li id="li-contact"><a href="/contact" class="has-tooltip" data-tooltip="Contact & support">Contact</a></li>
+        <li id="li-logout"><a href="#" id="nav-logout" class="has-tooltip" data-tooltip="Log out from current session">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page account-page">
+    <section class="card account-card">
+      <h2>Your account</h2>
+      <dl class="account-info">
+        <dt>Username</dt>
+        <dd id="acct-username">-</dd>
+        <dt>Full name</dt>
+        <dd id="acct-fullname">-</dd>
+        <dt>Contact</dt>
+        <dd id="acct-contact">-</dd>
+        <dt>Gender</dt>
+        <dd id="acct-gender">-</dd>
+        <dt>Age</dt>
+        <dd id="acct-age">-</dd>
+        <dt>Address</dt>
+        <dd id="acct-address">-</dd>
+        <dt>City</dt>
+        <dd id="acct-city">-</dd>
+        <dt>State</dt>
+        <dd id="acct-state">-</dd>
+        <dt>Postal Code</dt>
+        <dd id="acct-postal">-</dd>
+      </dl>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="acct-edit" class="btn btn-ghost">Edit</button>
+        <button id="acct-logout" class="btn">Logout</button>
+      </div>
+
+      <div style="margin-top:18px">
+        <label for="theme-select">Choose site theme</label>
+        <select id="theme-select">
+          <option value="light-green">Light Green</option>
+          <option value="orange">Warm Orange</option>
+          <option value="lavender">Lavender</option>
+          <option value="teal">Teal</option>
+          <option value="sunset">Sunset</option>
+          <option value="dusk">Dusk</option>
+          <option value="mint">Mint</option>
+          <option value="rose">Rose</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <form id="account-edit-form" class="hidden" style="margin-top:18px">
+        <h3>Edit account</h3>
+        <label>Full name</label>
+        <input id="edit-fullname">
+        <label>Contact</label>
+        <input id="edit-contact">
+        <label>Gender</label>
+        <select id="edit-gender">
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="other">Other</option>
+          <option value="prefer_not">Prefer not to say</option>
+        </select>
+        <label>Age</label>
+        <input id="edit-age" type="number" min="0">
+        <label>Address</label>
+        <input id="edit-address">
+        <div style="display:flex;gap:8px">
+          <div style="flex:1">
+            <label>City</label>
+            <input id="edit-city">
+          </div>
+          <div style="flex:1">
+            <label>State</label>
+            <input id="edit-state">
+          </div>
+        </div>
+        <label>Postal Code</label>
+        <input id="edit-postal">
+        <label>New password</label>
+        <input id="edit-password" type="password">
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="save-account" type="button" class="btn">Save</button>
+          <button id="cancel-edit" type="button" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/js/nav.js"></script>
+  <script src="/static/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+:root{
+  --bg-start: #f4fbf2;
+  --bg-mid: #e6f2e6;
+  --bg-end: #eaf6ef;
+  --card-bg: linear-gradient(180deg,#ffffff,#f8fff8);
+  --accent: #2f855a;
+  --muted: #6b7280;
+  --text: #0b2f1a;
+}
+body{
+  background: linear-gradient(180deg,var(--bg-start) 0%, var(--bg-mid) 40%, var(--bg-end) 100%);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.card{
+  background: var(--card-bg);
+  padding: 20px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+button{
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 5px;
+}
+</style>
+</head>
+<body>
+<h1>Theme Test</h1>
+<div class="card">
+  <p>Current theme colors should update when you click buttons below</p>
+  <p>Text color: <code>var(--text)</code></p>
+  <p>Accent: <code>var(--accent)</code></p>
+</div>
+
+<button onclick="applyTheme('light-green')">Light Green</button>
+<button onclick="applyTheme('orange')">Orange</button>
+<button onclick="applyTheme('lavender')">Lavender</button>
+<button onclick="applyTheme('teal')">Teal</button>
+<button onclick="applyTheme('sunset')">Sunset</button>
+<button onclick="applyTheme('dusk')">Dusk</button>
+<button onclick="applyTheme('mint')">Mint</button>
+<button onclick="applyTheme('rose')">Rose</button>
+<button onclick="applyTheme('dark')">Dark</button>
+
+<script>
+function applyTheme(name){
+  const root = document.documentElement.style;
+  console.log('Applying theme:', name);
+  
+  if (name === 'lavender'){
+    root.setProperty('--bg-start', '#f6f0ff');
+    root.setProperty('--bg-mid', '#efe6ff');
+    root.setProperty('--bg-end', '#f7f3ff');
+    root.setProperty('--card-bg', 'linear-gradient(180deg,#ffffff,#fbf7ff)');
+    root.setProperty('--accent', '#7c3aed');
+    root.setProperty('--muted', '#6b5fa8');
+    root.setProperty('--text', '#2a1f3d');
+  } else if (name === 'orange'){
+    root.setProperty('--bg-start', '#fff7ed');
+    root.setProperty('--bg-mid', '#fff1e6');
+    root.setProperty('--bg-end', '#fff6f0');
+    root.setProperty('--card-bg', 'linear-gradient(180deg,#ffffff,#fff9f2)');
+    root.setProperty('--accent', '#dd6b20');
+    root.setProperty('--muted', '#9c6b3c');
+    root.setProperty('--text', '#3a2b1f');
+  } else if (name === 'teal'){
+    root.setProperty('--bg-start','#e6fffb');
+    root.setProperty('--bg-mid','#dffaf7');
+    root.setProperty('--bg-end','#eafefc');
+    root.setProperty('--card-bg','linear-gradient(180deg,#ffffff,#f0fffd)');
+    root.setProperty('--accent','#0bc5ea');
+    root.setProperty('--muted','#2c7a7b');
+    root.setProperty('--text','#064e52');
+  } else if (name === 'sunset'){
+    root.setProperty('--bg-start','#fff5f0');
+    root.setProperty('--bg-mid','#fff0e6');
+    root.setProperty('--bg-end','#fff8f4');
+    root.setProperty('--card-bg','linear-gradient(180deg,#ffffff,#fff7f4)');
+    root.setProperty('--accent','#f6ad55');
+    root.setProperty('--muted','#9a6b4a');
+    root.setProperty('--text','#4a2c20');
+  } else if (name === 'dusk'){
+    root.setProperty('--bg-start','#f3f0ff');
+    root.setProperty('--bg-mid','#ece8ff');
+    root.setProperty('--bg-end','#f6f4ff');
+    root.setProperty('--card-bg','linear-gradient(180deg,#ffffff,#f7f5ff)');
+    root.setProperty('--accent','#6b46c1');
+    root.setProperty('--muted','#6b5fa8');
+    root.setProperty('--text','#2a1f3d');
+  } else if (name === 'mint'){
+    root.setProperty('--bg-start','#f1fff4');
+    root.setProperty('--bg-mid','#e7fff1');
+    root.setProperty('--bg-end','#f5fff6');
+    root.setProperty('--card-bg','linear-gradient(180deg,#ffffff,#f7fff8)');
+    root.setProperty('--accent','#38b2ac');
+    root.setProperty('--muted','#2c7a7b');
+    root.setProperty('--text','#064e52');
+  } else if (name === 'rose'){
+    root.setProperty('--bg-start','#fff7fb');
+    root.setProperty('--bg-mid','#fff1f5');
+    root.setProperty('--bg-end','#fff8fb');
+    root.setProperty('--card-bg','linear-gradient(180deg,#ffffff,#fff7fa)');
+    root.setProperty('--accent','#ed64a6');
+    root.setProperty('--muted','#9b6b7a');
+    root.setProperty('--text','#3b142a');
+  } else if (name === 'dark'){
+    root.setProperty('--bg-start','#0f1724');
+    root.setProperty('--bg-mid','#0b1220');
+    root.setProperty('--bg-end','#071226');
+    root.setProperty('--card-bg','linear-gradient(180deg,#0b1220,#071226)');
+    root.setProperty('--accent','#60a5fa');
+    root.setProperty('--muted','#94a3b8');
+    root.setProperty('--text','#e6eef8');
+  } else {
+    // default light-green
+    root.setProperty('--bg-start', '#f4fbf2');
+    root.setProperty('--bg-mid', '#e6f2e6');
+    root.setProperty('--bg-end', '#eaf6ef');
+    root.setProperty('--card-bg', 'linear-gradient(180deg,#ffffff,#f8fff8)');
+    root.setProperty('--accent', '#2f855a');
+    root.setProperty('--muted', '#6b7280');
+    root.setProperty('--text', '#0b2f1a');
+  }
+}
+</script>
+</body>
+</html>

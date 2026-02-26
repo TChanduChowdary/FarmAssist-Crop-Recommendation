@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login / Register</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    .auth-wrap{max-width:680px;margin:40px auto;padding:22px}
+    .auth-card{display:flex;gap:20px;background:linear-gradient(180deg,#fff,#fbfff9);padding:20px;border-radius:12px}
+    .auth-column{flex:1}
+    .auth-column h3{margin-top:0}
+    .link-like{color:var(--accent);cursor:pointer;text-decoration:underline}
+    .hidden{display:none}
+    .account-info{background:#fbfff7;padding:14px;border-radius:10px;border:1px solid rgba(34,84,61,0.06)}
+    .account-info dt{font-weight:700;color:var(--text)}
+    .account-info dd{margin:0 0 8px 0;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <svg class="hero-logo has-tooltip" data-tooltip="Smart Crop" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" role="img" style="border-radius:8px">
+        <title>Smart Crop</title>
+        <rect width="64" height="64" rx="10" fill="#f1fbf6" />
+        <path d="M32 8c-6 6-12 10-12 18 0 10 12 18 12 18s12-8 12-18c0-8-6-12-12-18z" fill="#2f855a"/>
+        <path d="M22 38c4-4 10-6 10-6s-2 6-6 10c-4 4-8 6-8 6s0-6 4-10z" fill="#94d3a2" opacity="0.95"/>
+      </svg>
+      <h1 style="color:var(--text);margin:0">Smart Crop</h1>
+    </div>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav>
+      <ul id="main-nav">
+        <li id="li-auth"><a href="/auth" class="has-tooltip" data-tooltip="Open account / login">Account</a></li>
+        <li id="li-contact"><a href="/contact" class="has-tooltip" data-tooltip="Contact & support">Contact</a></li>
+        <li id="li-logout"><a href="#" id="nav-logout" class="has-tooltip" data-tooltip="Log out from current session">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page auth-wrap">
+    <section class="card auth-card">
+      <div class="auth-column" id="login-section">
+        <h3>Existing user</h3>
+        <form id="login-form">
+          <label>Username</label>
+          <input id="username" name="username" required>
+          <label>Password</label>
+          <div class="input-wrap">
+            <input id="password" type="password" name="password" required>
+            <button type="button" class="pass-toggle" data-target="password" aria-label="Toggle password">👁️</button>
+          </div>
+          <div class="account-actions">
+            <button type="submit" class="btn">Login</button>
+            <a id="show-registration" class="btn btn-ghost" href="#">Register</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-column hidden" id="registration-section">
+        <h3>New user</h3>
+        <form id="registration-form">
+          <label>Username</label>
+          <input id="reg-username" required>
+          <label>Full name</label>
+          <input id="reg-fullname" placeholder="e.g. Priya Sharma" required>
+          <label>Age</label>
+          <input id="reg-age" type="number" min="0" placeholder="optional">
+          <label>Address</label>
+          <input id="reg-address" placeholder="Street address, village or locality">
+          <div style="display:flex;gap:8px">
+            <div style="flex:1">
+              <label>City</label>
+              <input id="reg-city" placeholder="City">
+            </div>
+            <div style="flex:1">
+              <label>State</label>
+              <input id="reg-state" placeholder="State">
+            </div>
+          </div>
+          <label>Postal code</label>
+          <input id="reg-postal" placeholder="Pin / ZIP code">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input id="reg-password" type="password" required>
+            <button type="button" class="pass-toggle" data-target="reg-password" aria-label="Toggle password">👁️</button>
+          </div>
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <input id="reg-confirm" type="password" required>
+            <button type="button" class="pass-toggle" data-target="reg-confirm" aria-label="Toggle password">👁️</button>
+          </div>
+          <label>Contact (phone or email)</label>
+          <input id="reg-contact" placeholder="e.g. +123456789 or name@example.com" required>
+          <label>Gender</label>
+          <select id="reg-gender" required>
+            <option value="">Select gender</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+          <div class="account-actions">
+            <button type="submit" class="btn">Create</button>
+            <a id="show-login" class="btn btn-ghost" href="#">Back to Login</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- account section removed from auth page; use /account instead -->
+    </section>
+    <p style="text-align:center;margin-top:12px;color:var(--muted)">Local-only demo: accounts stored in your browser.</p>
+  </main>
+
+    <!-- Greeting modal shown after successful login -->
+    <div id="login-greeting" class="hidden" style="position:fixed;inset:0;align-items:center;justify-content:center;padding:20px;z-index:2000">
+      <div style="max-width:520px;width:100%;background:#fff;padding:20px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.12);text-align:center">
+        <h2 id="greet-title" style="margin-bottom:8px;color:var(--text)">Hi, <span id="greet-user"></span></h2>
+        <p style="color:var(--muted)">Welcome to the Crop Recommendation System — here you can get suggestions to improve yield and choose better crops for your soil.</p>
+        <div style="margin-top:18px;display:flex;justify-content:center;gap:12px">
+          <button id="greet-ok" class="btn">OK</button>
+          <button id="greet-cancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/nav.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

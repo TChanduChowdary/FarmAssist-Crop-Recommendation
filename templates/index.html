@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Smart Crop Recommendation</title>
+	<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+	<main class="page">
+		<header class="navbar">
+                <div class="brand" style="display:flex;align-items:center;gap:12px">
+                	<!-- inline agricultural SVG logo for reliable visibility -->
+                	<svg class="hero-logo has-tooltip" data-tooltip="Smart Crop" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" role="img" style="border-radius:8px">
+                	  <title>Smart Crop</title>
+                	  <rect width="64" height="64" rx="10" fill="#f1fbf6" />
+                	  <path d="M32 8c-6 6-12 10-12 18 0 10 12 18 12 18s12-8 12-18c0-8-6-12-12-18z" fill="#2f855a"/>
+                	  <path d="M22 38c4-4 10-6 10-6s-2 6-6 10c-4 4-8 6-8 6s0-6 4-10z" fill="#94d3a2" opacity="0.95"/>
+                	</svg>
+                	<h1 style="font-size:18px;color:var(--text);margin:0">Smart Crop</h1>
+             	</div>
+			<button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+			<nav>
+				<ul id="main-nav">
+					<li id="li-auth"><a href="/account" class="has-tooltip" data-tooltip="Open account / login">Account</a></li>
+					<li id="li-predict"><a href="/predict" class="has-tooltip" data-tooltip="Open predictor form">Crop Prediction</a></li>
+					<li id="li-contact"><a href="/contact" class="has-tooltip" data-tooltip="Contact & support">Contact</a></li>
+					<li id="li-logout"><a href="#" id="nav-logout" class="has-tooltip" data-tooltip="Log out from current session">Logout</a></li>
+				</ul>
+			</nav>
+		</header>
+		<section class="card">
+			<header class="card-header">
+				<div class="brand">
+					<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#2e7d32" d="M12 2C8 6 4 8 4 11c0 5 8 11 8 11s8-6 8-11c0-3-4-5-8-9z"/></svg>
+					<h1>Smart Crop Recommendation</h1>
+				</div>
+				<p class="subtitle">Fast, simple and accurate crop suggestion for your soil</p>
+			</header>
+
+			<form id="predictForm" method="POST" class="grid" novalidate>
+				<input type="hidden" name="user" value="{{ user or '' }}">
+				<div class="field">
+					<label for="N" class="has-tooltip" data-tooltip="Nitrogen content (kg/ha)">Nitrogen (N)</label>
+					<input id="N" name="N" type="number" step="0.1" required placeholder="e.g. 90">
+				</div>
+
+				<div class="field">
+					<label for="P" class="has-tooltip" data-tooltip="Available Phosphorus (kg/ha)">Phosphorus (P)</label>
+					<input id="P" name="P" type="number" step="0.1" required placeholder="e.g. 40">
+				</div>
+
+				<div class="field">
+					<label for="K" class="has-tooltip" data-tooltip="Available Potassium (kg/ha)">Potassium (K)</label>
+					<input id="K" name="K" type="number" step="0.1" required placeholder="e.g. 40">
+				</div>
+
+				<div class="field">
+					<label for="rainfall" class="has-tooltip" data-tooltip="Total rainfall (mm) over season">Rainfall (mm)</label>
+					<input id="rainfall" name="rainfall" type="number" step="0.1" required placeholder="e.g. 200">
+				</div>
+
+				<div class="field">
+					<label for="temp" class="has-tooltip" data-tooltip="Average temperature in °C (optional)">Temperature (°C)</label>
+					<input id="temp" name="temp" type="number" step="0.1" placeholder="e.g. 30">
+				</div>
+
+				<div class="field">
+					<label for="humidity" class="has-tooltip" data-tooltip="Relative humidity percentage (optional)">Humidity (%)</label>
+					<input id="humidity" name="humidity" type="number" step="0.1" placeholder="e.g. 200">
+				</div>
+
+				<div class="field">
+					<label for="ph" class="has-tooltip" data-tooltip="Soil acidity/basicity (0-14 scale)">Soil pH</label>
+					<input id="ph" name="ph" type="number" step="0.1" placeholder="e.g. 7 ">
+				</div>
+
+				<div class="actions">
+					<button id="submitBtn" type="submit" class="btn">Predict</button>
+					<button id="resetBtn" type="reset" class="btn btn-ghost">Reset</button>
+				</div>
+			</form>
+
+			<section class="result" id="result">
+				{% if user %}
+					<div style="color:var(--text);margin-bottom:12px">Hello, <strong>{{ user }}</strong> — glad to see you.</div>
+				{% endif %}
+				{% if r1 %}
+				<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0">
+					<div class="result-card">
+						<h2>Top Choice</h2>
+						<p class="pred">{{ r1 }}</p>
+					</div>
+					{% if r2 %}
+					<div class="result-card">
+						<h2>Alternative Crop</h2>
+						<p class="pred">{{ r2 }}</p>
+					</div>
+					{% endif %}
+					{% if r3 %}
+					<div class="result-card">
+						<h2>Yield Increase</h2>
+						<p class="pred">{{ r3 }}</p>
+					</div>
+					{% endif %}
+				</div>
+					{% if thank_you %}
+						<div class="card" style="margin-top:12px;color:var(--text);text-align:center">Thank you for choosing us!</div>
+					{% endif %}
+				{% else %}
+				<div class="result-empty">Enter values and click Predict to see recommendation.</div>
+				{% endif %}
+			</section>
+		</section>
+		<footer class="site-footer">Made with ❤️ for farmers · Minimal demo</footer>
+	</main>
+
+	<script src="/static/js/nav.js"></script>
+	<script src="/static/js/main.js"></script>
+
+	<script>
+	  // if server didn't provide user, use localStorage value
+	document.addEventListener('DOMContentLoaded', function(){
+		const userFromServer = '{{ user or "" }}';
+		if (!userFromServer || userFromServer === ''){
+			const holder = document.querySelector('.result > div:nth-child(1) strong');
+			const welcomePlaceholder = document.getElementById('result');
+			const username = localStorage.getItem('loggedInUser');
+			if (welcomePlaceholder && username){
+				// set greeting in the greeting area if present
+				const greetingDiv = welcomePlaceholder.querySelector('div');
+				if (greetingDiv && greetingDiv.textContent.indexOf('Hello') !== -1){
+					const strong = greetingDiv.querySelector('strong');
+					if (strong) strong.textContent = username;
+				}
+			}
+		}
+	});
+	</script>
+</body>
+</html>
